@@ -1,102 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gaurav Surolia | Python Developer</title>
+
 <link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
 </head>
 
 <body>
 
 <header>
-<h1>Gaurav Surolia</h1>
-<p>Senior Python Developer | AI Integrations | Data Engineer</p>
+
+<nav>
+
+<h2 class="logo">Gaurav.dev</h2>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
 </header>
 
-<section id="about">
-<h2>About Me</h2>
+<!-- Hero Section with Introduction and Call-to-Action -->
+<section class="hero">
+
+<div class="hero-container">
+
+<div class="hero-text">
+
+<h1>Hi 👋 I'm <span>Gaurav Surolia</span></h1>
+
+<h2>I am a <span class="typing"></span></h2>
+
 <p>
-Senior Python Developer with 6+ years experience building scalable
-applications using Django, Flask, FastAPI and PySpark.
-Experienced in AI integrations, ETL pipelines, and cloud-based solutions.
+Senior Python Developer specializing in backend systems,
+AI integrations, and large-scale data engineering pipelines.
 </p>
+
+<div class="hero-buttons">
+
+<a href="assets/resume.pdf" class="btn">Download Resume</a>
+
+<a href="https://github.com/Grvsurolia" target="_blank" class="btn-outline">
+GitHub
+</a>
+
+<a href="#contact" class="btn-outline">Contact</a>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="assets/profile.jpg" alt="Gaurav Surolia">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- About Me Section with Highlights and Key Metrics -->
+<section id="about">
+
+<h2>About Me</h2>
+
+<div class="about-container">
+
+<div class="about-text">
+
+<p>
+I'm <b>Gaurav Surolia</b>, a Senior Python Developer with 
+<strong>6+ years of experience</strong> building scalable backend systems,
+AI-powered applications, and data engineering pipelines.
+</p>
+
+<p>
+I specialize in <b>Python, Django, FastAPI, PySpark, and Databricks</b>,
+designing production-grade systems used in healthcare, CRM automation,
+and enterprise analytics.
+</p>
+
+</div>
+
+<div class="about-highlights">
+
+<div class="highlight">
+<h3>6+ Years</h3>
+<p>Professional Development Experience</p>
+</div>
+
+<div class="highlight">
+<h3>12+</h3>
+<p>Projects Delivered</p>
+</div>
+
+<div class="highlight">
+<h3>15+</h3>
+<p>Developers Led & Mentored</p>
+</div>
+
+<div class="highlight">
+<h3>AI + Data</h3>
+<p>Automation & Intelligent Systems</p>
+</div>
+
+</div>
+
+</div>
+
 </section>
 
 <section id="skills">
+
 <h2>Skills</h2>
 
-<ul>
-<li>Python</li>
-<li>Django</li>
-<li>Flask</li>
-<li>FastAPI</li>
-<li>PySpark</li>
-<li>REST APIs</li>
-<li>PostgreSQL</li>
-<li>MongoDB</li>
-<li>AWS</li>
-<li>Databricks</li>
-<li>OpenAI / ChatGPT API</li>
-</ul>
+<div class="skills-grid">
+
+<div class="card">Python</div>
+<div class="card">Django</div>
+<div class="card">Flask</div>
+<div class="card">FastAPI</div>
+<div class="card">PySpark</div>
+<div class="card">Databricks</div>
+<div class="card">AWS</div>
+<div class="card">MySQL</div>
+<div class="card">PostgreSQL</div>
+<div class="card">MongoDB</div>
+<div class="card">OpenAI</div>
+<div class="card">REST APIs</div>
+
+</div>
+
+    <!-- <div class="skills-chart">
+
+    <canvas id="skillsChart"></canvas>
+
+    </div> -->
 
 </section>
-
-<section id="experience">
-
-<h2>Experience</h2>
-
-<h3>Sr Software Engineer — In Time Tech</h3>
-<p>Dec 2024 – Present</p>
-
-<h3>Software Engineer — KiwiTech</h3>
-<p>Jun 2024 – Nov 2024</p>
-
-<h3>Python Developer — Marktine Technology</h3>
-<p>Mar 2023 – May 2024</p>
-
-</section>
-
 
 <section id="projects">
 
 <h2>Projects</h2>
 
-<ul>
+<div class="project-grid" id="projects-container">
 
-<li>
-<b>Doctor Patient Platform</b><br>
-Django-based telemedicine system with scheduling and patient records.
-</li>
+<div class="project">
 
-<li>
-<b>CRM Chatbot Integration</b><br>
-AI chatbot integrating Zoho, Freshdesk, Facebook APIs.
-</li>
+<h3>Doctor Patient Portal</h3>
+<p>Django-based telemedicine platform with scheduling.</p>
 
-<li>
-<b>WebRTC Live Transcription</b><br>
-Real-time speech transcription using Google Speech API.
-</li>
+</div>
 
-<li>
-<b>Plant Listing REST API</b><br>
-Marketplace backend built using Django REST Framework.
-</li>
+<div class="project">
 
-</ul>
+<h3>CRM Chatbot</h3>
+<p>AI chatbot integrated with Zoho and Freshdesk APIs.</p>
+
+</div>
+
+<div class="project">
+
+<h3>WebRTC Live Transcription</h3>
+<p>Speech-to-text system using Google Cloud API.</p>
+
+</div>
+
+</div>
 
 </section>
+
 
 
 <section id="contact">
 
 <h2>Contact</h2>
 
-<p>Email: grvsurolia@gmail.com</p>
-<p>Phone: +91 7790819037</p>
-<p>Location: Jaipur, Rajasthan</p>
+<p>Email: <a href="mailto:grvsurolia@gmail.com">grvsurolia@gmail.com</a></p>
+
+<p>Phone: <a href="tel:+917790819037">+91 7790819037</a></p>
+
+<p>Location: Jaipur, India</p>
 
 </section>
+
 
 <footer>
 
@@ -104,5 +207,9 @@ Marketplace backend built using Django REST Framework.
 
 </footer>
 
+
+<script src="script.js"></script>
+
 </body>
+
 </html>

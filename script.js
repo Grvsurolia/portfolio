@@ -1,161 +1,348 @@
-document.addEventListener("DOMContentLoaded", function () {
 
-  /* =========================
-     Smooth Scroll Navigation
-  ========================= */
-
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener("click", function (e) {
-
-      const target = document.querySelector(this.getAttribute("href"))
-
-      if (target) {
-        e.preventDefault()
-        target.scrollIntoView({
-          behavior: "smooth"
-        })
-      }
-
-    })
-  })
+// Shared sticky-note guestbook configuration.
+// See the guestbook section in index.html for the required Supabase table.
+window.GUESTBOOK_CONFIG = {
+    supabaseUrl: "https://fqszcrlimbbjluqrtgzr.supabase.co",
+    supabaseAnonKey: "sb_publishable_OEYMyoXwIVtJ2VAQ2pPDcw_5a6MQ9uG"
+};
 
 
-  /* =========================
-     Typing Animation
-  ========================= */
+document.addEventListener("DOMContentLoaded", () => {
+    const header = document.querySelector(".site-header");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    const navAnchors = document.querySelectorAll(".nav-links a");
+    const revealItems = document.querySelectorAll(".reveal");
 
-  const roles = [
-    "Senior Python Developer",
-    "AI Integrations Engineer",
-    "Data Engineering Specialist",
-    "Backend Architect"
-  ]
+    // Sticky header visual state
+    const updateHeader = () => {
+        if (header) {
+            header.classList.toggle("scrolled", window.scrollY > 12);
+        }
+    };
 
-  const typingElement = document.querySelector(".typing")
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
 
-  if (typingElement) {
+    // Mobile navigation
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
 
-    let roleIndex = 0
-    let charIndex = 0
-    let isDeleting = false
-
-    function type() {
-
-      const currentRole = roles[roleIndex]
-
-      if (isDeleting) {
-        charIndex--
-      } else {
-        charIndex++
-      }
-
-      typingElement.textContent = currentRole.substring(0, charIndex)
-
-      if (!isDeleting && charIndex === currentRole.length) {
-        isDeleting = true
-        setTimeout(type, 1200)
-        return
-      }
-
-      if (isDeleting && charIndex === 0) {
-        isDeleting = false
-        roleIndex++
-        if (roleIndex === roles.length) roleIndex = 0
-      }
-
-      setTimeout(type, isDeleting ? 50 : 100)
+        navAnchors.forEach(anchor => {
+            anchor.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+            });
+        });
     }
 
-    type()
-  }
+    // Smooth scrolling with offset for sticky header
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", event => {
+            const id = anchor.getAttribute("href");
+            const target = document.querySelector(id);
 
+            if (!target) return;
 
-  /* =========================
-     GitHub Projects Loader
-  ========================= */
+            event.preventDefault();
 
-  const projectsContainer = document.getElementById("projects-container")
+            const headerHeight = header ? header.offsetHeight : 0;
+            const targetTop =
+                target.getBoundingClientRect().top +
+                window.scrollY -
+                headerHeight -
+                12;
 
-  if (projectsContainer) {
+            window.scrollTo({
+                top: targetTop,
+                behavior: "smooth"
+            });
+        });
+    });
 
-    fetch("https://api.github.com/users/Grvsurolia/repos")
-      .then(response => {
+    // Gentle reveal animations
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -40px 0px"
+            }
+        );
 
-        if (!response.ok) {
-          throw new Error("GitHub API error")
+        revealItems.forEach(item => observer.observe(item));
+    } else {
+        revealItems.forEach(item => item.classList.add("visible"));
+    }
+
+    // Highlight the current navigation section
+    const sections = document.querySelectorAll("main section[id]");
+
+    if ("IntersectionObserver" in window) {
+        const sectionObserver = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+
+                    navAnchors.forEach(link => {
+                        link.classList.toggle(
+                            "active",
+                            link.getAttribute("href") === `#${entry.target.id}`
+                        );
+                    });
+                });
+            },
+            {
+                rootMargin: "-35% 0px -55% 0px",
+                threshold: 0
+            }
+        );
+
+        sections.forEach(section => sectionObserver.observe(section));
+    }
+
+    /* =========================
+       Public Sticky Note Guestbook
+       =========================
+       Configure these two values to connect a shared Supabase table:
+       window.GUESTBOOK_CONFIG = {
+           supabaseUrl: "https://YOUR_PROJECT.supabase.co",
+           supabaseAnonKey: "YOUR_ANON_KEY"
+       };
+
+       Table expected:
+       guestbook_notes (
+           id bigint generated by default as identity primary key,
+           name text,
+           message text not null,
+           created_at timestamptz default now()
+       )
+    */
+
+    const guestbookConfig = window.GUESTBOOK_CONFIG || {
+        supabaseUrl: "",
+        supabaseAnonKey: ""
+    };
+
+    const openNoteBtn = document.getElementById("open-note-btn");
+    const viewNotesBtn = document.getElementById("view-notes-btn");
+    const noteDialog = document.getElementById("note-dialog");
+    const notesDialog = document.getElementById("notes-dialog");
+    const closeNoteBtn = document.getElementById("close-note-btn");
+    const closeNotesBtn = document.getElementById("close-notes-btn");
+    const noteForm = document.getElementById("note-form");
+    const messageInput = document.getElementById("visitor-message");
+    const nameInput = document.getElementById("visitor-name");
+    const counter = document.getElementById("note-counter");
+    const formStatus = document.getElementById("note-form-status");
+    const publicNotes = document.getElementById("public-notes");
+
+    const guestbookReady =
+        Boolean(guestbookConfig.supabaseUrl) &&
+        Boolean(guestbookConfig.supabaseAnonKey);
+
+    const supabaseHeaders = () => ({
+        "apikey": guestbookConfig.supabaseAnonKey,
+        "Authorization": `Bearer ${guestbookConfig.supabaseAnonKey}`,
+        "Content-Type": "application/json"
+    });
+
+    function showDialog(dialog) {
+        if (!dialog) return;
+        if (typeof dialog.showModal === "function") {
+            dialog.showModal();
+        } else {
+            dialog.setAttribute("open", "");
+        }
+    }
+
+    function closeDialog(dialog) {
+        if (!dialog) return;
+        if (typeof dialog.close === "function") {
+            dialog.close();
+        } else {
+            dialog.removeAttribute("open");
+        }
+    }
+
+    function setStatus(message, isError = true) {
+        if (!formStatus) return;
+        formStatus.textContent = message;
+        formStatus.style.color = isError ? "var(--red)" : "var(--blue-dark)";
+    }
+
+    function updateCounter() {
+        if (counter && messageInput) {
+            counter.textContent = `${messageInput.value.length} / 240`;
+        }
+    }
+
+    async function loadPublicNotes() {
+        if (!publicNotes) return;
+
+        if (!guestbookReady) {
+            publicNotes.innerHTML = `
+                <p class="notes-empty">
+                    The public note wall is ready — connect its Supabase database
+                    configuration to make notes shared across all visitors.
+                </p>
+            `;
+            return;
         }
 
-        return response.json()
-      })
+        publicNotes.innerHTML = `<p class="notes-loading">Loading notes…</p>`;
 
-      .then(repos => {
+        try {
+            const response = await fetch(
+                `${guestbookConfig.supabaseUrl}/rest/v1/guestbook_notes?select=id,name,message,created_at&order=created_at.desc&limit=40`,
+                {
+                    headers: supabaseHeaders()
+                }
+            );
 
-        repos
-          .sort((a, b) => b.stargazers_count - a.stargazers_count)
-          .slice(0, 6)
-          .forEach(repo => {
+            if (!response.ok) {
+                throw new Error("Could not load the note wall.");
+            }
 
-            const card = document.createElement("div")
-            card.className = "project"
+            const notes = await response.json();
 
-            card.innerHTML = `
-              <h3>${repo.name}</h3>
-              <p>${repo.description || "No description available"}</p>
-              <a href="${repo.html_url}" target="_blank">View Repository →</a>
-            `
+            if (!Array.isArray(notes) || notes.length === 0) {
+                publicNotes.innerHTML = `
+                    <p class="notes-empty">
+                        No notes yet. Be the first person to pin one.
+                    </p>
+                `;
+                return;
+            }
 
-            projectsContainer.appendChild(card)
+            publicNotes.innerHTML = "";
 
-          })
+            notes.forEach(note => {
+                const article = document.createElement("article");
+                article.className = "public-note";
 
-      })
+                const message = document.createElement("p");
+                message.className = "public-note-message";
+                message.textContent = note.message;
 
-      .catch(error => {
-        console.error("Error loading GitHub repos:", error)
-      })
+                const author = document.createElement("p");
+                author.className = "public-note-author";
+                const safeName = (note.name || "A visitor").trim() || "A visitor";
+                author.textContent = `— ${safeName}`;
 
-  }
-
-
-  /* =========================
-     Skills Radar Chart
-  ========================= */
-
-  const chartCanvas = document.getElementById("skillsChart")
-
-  if (chartCanvas && typeof Chart !== "undefined") {
-
-    new Chart(chartCanvas, {
-      type: "radar",
-
-      data: {
-        labels: [
-          "Python",
-          "Django",
-          "FastAPI",
-          "Data Engineering",
-          "AI Integration",
-          "Cloud"
-        ],
-
-        datasets: [{
-          label: "Skill Level",
-          data: [95, 90, 85, 88, 80, 75],
-          borderWidth: 2
-        }]
-      },
-
-      options: {
-        responsive: true,
-        scales: {
-          r: {
-            beginAtZero: true,
-            suggestedMax: 100
-          }
+                article.append(message, author);
+                publicNotes.appendChild(article);
+            });
+        } catch (error) {
+            publicNotes.innerHTML = `
+                <p class="notes-error">
+                    We couldn't load the note wall right now. Please try again in a moment.
+                </p>
+            `;
+            console.error("Guestbook:", error);
         }
-      }
-    })
+    }
 
-  }
+    if (openNoteBtn) {
+        openNoteBtn.addEventListener("click", () => {
+            setStatus("");
+            if (messageInput) messageInput.value = "";
+            if (nameInput) nameInput.value = "";
+            updateCounter();
+            showDialog(noteDialog);
+            setTimeout(() => messageInput?.focus(), 80);
+        });
+    }
 
-})
+    if (viewNotesBtn) {
+        viewNotesBtn.addEventListener("click", async () => {
+            showDialog(notesDialog);
+            await loadPublicNotes();
+        });
+    }
+
+    closeNoteBtn?.addEventListener("click", () => closeDialog(noteDialog));
+    closeNotesBtn?.addEventListener("click", () => closeDialog(notesDialog));
+
+    [noteDialog, notesDialog].forEach(dialog => {
+        dialog?.addEventListener("click", event => {
+            if (event.target === dialog) closeDialog(dialog);
+        });
+    });
+
+    messageInput?.addEventListener("input", updateCounter);
+
+    noteForm?.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const name = (nameInput?.value || "").trim().slice(0, 40);
+        const message = (messageInput?.value || "").trim().slice(0, 240);
+
+        if (!message) {
+            setStatus("Write a message before pinning your note.");
+            messageInput?.focus();
+            return;
+        }
+
+        if (!guestbookReady) {
+            setStatus("The note wall needs its shared database configuration first.");
+            return;
+        }
+
+        const submitButton = noteForm.querySelector('button[type="submit"]');
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Pinning…";
+        }
+
+        setStatus("Pinning your note…", false);
+
+        try {
+            const response = await fetch(
+                `${guestbookConfig.supabaseUrl}/rest/v1/guestbook_notes`,
+                {
+                    method: "POST",
+                    headers: {
+                        ...supabaseHeaders(),
+                        "Prefer": "return=minimal"
+                    },
+                    body: JSON.stringify({
+                        name: name || null,
+                        message
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Could not save your note.");
+            }
+
+            setStatus("Your note is on the wall ✨", false);
+
+            setTimeout(() => {
+                closeDialog(noteDialog);
+                showDialog(notesDialog);
+                loadPublicNotes();
+            }, 650);
+        } catch (error) {
+            setStatus("Couldn't pin the note. Please try again.");
+            console.error("Guestbook:", error);
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = "Pin my note →";
+            }
+        }
+    });
+
+});

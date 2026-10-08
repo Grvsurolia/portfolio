@@ -1,215 +1,742 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gaurav Surolia | Python Developer</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gaurav Surolia — Sr. Software Engineer and AI Engineer building scalable software, cloud-native systems and AI-powered products.">
+    <meta name="author" content="Gaurav Surolia">
+    <meta name="theme-color" content="#f7f3ea">
 
-<link rel="stylesheet" href="style.css">
+    <title>Gaurav Surolia — Software Engineer & AI Engineer</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="script.js"></script>
-
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
 </head>
 
 <body>
-
-<header>
-
-<nav>
-
-<h2 class="logo">Gaurav.dev</h2>
-
-<ul>
-<li><a href="#about">About</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#projects">Projects</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-
-</nav>
-
-</header>
-
-<!-- Hero Section with Introduction and Call-to-Action -->
-<section class="hero">
-
-<div class="hero-container">
-
-<div class="hero-text">
-
-<h1>Hi 👋 I'm <span>Gaurav Surolia</span></h1>
-
-<h2>I am a <span class="typing"></span></h2>
-
-<p>
-Senior Python Developer specializing in backend systems,
-AI integrations, and large-scale data engineering pipelines.
-</p>
-
-<div class="hero-buttons">
-
-<a href="assets/resume.pdf" class="btn">Download Resume</a>
-
-<a href="https://github.com/Grvsurolia" target="_blank" class="btn-outline">
-GitHub
-</a>
-
-<a href="#contact" class="btn-outline">Contact</a>
-
-</div>
-
-</div>
-
-<div class="hero-image">
-
-<img src="assets/profile.jpg" alt="Gaurav Surolia">
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- About Me Section with Highlights and Key Metrics -->
-<section id="about">
-
-<h2>About Me</h2>
-
-<div class="about-container">
-
-<div class="about-text">
-
-<p>
-I'm <b>Gaurav Surolia</b>, a Senior Python Developer with 
-<strong>6+ years of experience</strong> building scalable backend systems,
-AI-powered applications, and data engineering pipelines.
-</p>
-
-<p>
-I specialize in <b>Python, Django, FastAPI, PySpark, and Databricks</b>,
-designing production-grade systems used in healthcare, CRM automation,
-and enterprise analytics.
-</p>
-
-</div>
-
-<div class="about-highlights">
-
-<div class="highlight">
-<h3>6+ Years</h3>
-<p>Professional Development Experience</p>
-</div>
-
-<div class="highlight">
-<h3>12+</h3>
-<p>Projects Delivered</p>
-</div>
-
-<div class="highlight">
-<h3>15+</h3>
-<p>Developers Led & Mentored</p>
-</div>
-
-<div class="highlight">
-<h3>AI + Data</h3>
-<p>Automation & Intelligent Systems</p>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="skills">
-
-<h2>Skills</h2>
-
-<div class="skills-grid">
-
-<div class="card">Python</div>
-<div class="card">Django</div>
-<div class="card">Flask</div>
-<div class="card">FastAPI</div>
-<div class="card">PySpark</div>
-<div class="card">Databricks</div>
-<div class="card">AWS</div>
-<div class="card">MySQL</div>
-<div class="card">PostgreSQL</div>
-<div class="card">MongoDB</div>
-<div class="card">OpenAI</div>
-<div class="card">REST APIs</div>
-
-</div>
-
-    <!-- <div class="skills-chart">
-
-    <canvas id="skillsChart"></canvas>
-
-    </div> -->
-
-</section>
-
-<section id="projects">
-
-<h2>Projects</h2>
-
-<div class="project-grid" id="projects-container">
-
-<div class="project">
-
-<h3>Doctor Patient Portal</h3>
-<p>Django-based telemedicine platform with scheduling.</p>
-
-</div>
-
-<div class="project">
-
-<h3>CRM Chatbot</h3>
-<p>AI chatbot integrated with Zoho and Freshdesk APIs.</p>
-
-</div>
-
-<div class="project">
-
-<h3>WebRTC Live Transcription</h3>
-<p>Speech-to-text system using Google Cloud API.</p>
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<section id="contact">
-
-<h2>Contact</h2>
-
-<p>Email: <a href="mailto:grvsurolia@gmail.com">grvsurolia@gmail.com</a></p>
-
-<p>Phone: <a href="tel:+917790819037">+91 7790819037</a></p>
-
-<p>Location: Jaipur, India</p>
-
-</section>
-
-
-<footer>
-
-<p>© 2026 Gaurav Surolia</p>
-
-</footer>
-
-
-<script src="script.js"></script>
-
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <header class="site-header" id="top">
+        <nav class="nav container" aria-label="Primary navigation">
+            <a class="wordmark" href="#home" aria-label="Gaurav Surolia home">
+                <span>Gaurav</span> Surolia<span class="wordmark-dot">.</span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span><span></span>
+                <span class="sr-only">Open navigation</span>
+            </button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#ai">AI</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero section" id="home">
+            <div class="container hero-grid">
+                <div class="hero-copy reveal">
+                    <div class="eyebrow handwritten">
+                        <span class="scribble-line"></span>
+                        Software + AI
+                    </div>
+
+                    <h1>
+                        Hi, I'm <span class="marker-blue">Gaurav</span>
+                        <span class="wave">👋</span>
+                    </h1>
+
+                    <p class="hero-lead">
+                        Sr. Software Engineer building
+                        <span class="marker-yellow">scalable software</span>
+                        &amp; AI-powered products.
+                    </p>
+
+                    <p class="hero-intro">
+                        I build backend systems, APIs, cloud-native applications and
+                        AI-powered solutions using Python and modern technologies.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a class="button button-dark" href="#projects">
+                            View My Work <span>↗</span>
+                        </a>
+                        <a class="button button-paper" href="#resume">
+                            Download Resume <span>↓</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-note handwritten">
+                        <span class="arrow-curved">↳</span>
+                        6+ years of building software
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="hero-photo-wrap">
+                        <div class="photo-tape tape-left"></div>
+                        <div class="photo-tape tape-right"></div>
+                        <div class="hero-photo-card">
+                            <img src="assets/profile.jpg" alt="Gaurav Surolia" loading="eager">
+                        </div>
+                        <span class="circle-doodle circle-one"></span>
+                        <span class="circle-doodle circle-two"></span>
+                    </div>
+
+                    <div class="desk-note note-blue">
+                        <span class="handwritten">currently:</span>
+                        <strong>building + learning</strong>
+                    </div>
+
+                    <div class="desk-note note-yellow">
+                        <span class="handwritten">coffee first ☕</span>
+                    </div>
+
+                    <div class="hero-scribble handwritten">make it useful →</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section section-paper" id="about">
+            <div class="container editorial-grid">
+                <div class="section-label reveal">
+                    <span class="section-number">01</span>
+                    <span class="handwritten label-note">the person behind the code</span>
+                </div>
+
+                <div class="about-content reveal">
+                    <div class="section-heading">
+                        <p class="kicker">A little about me</p>
+                        <h2>Build <span class="underline-pink">things that matter.</span></h2>
+                    </div>
+
+                    <div class="about-layout">
+                        <div class="about-copy">
+                            <p class="large-copy">
+                                I'm <strong>Gaurav Surolia</strong>, a software engineer with
+                                <span class="marker-yellow">6+ years of experience</span>
+                                building Python applications, backend systems, APIs, cloud
+                                solutions and AI-powered products.
+                            </p>
+                            <p>
+                                My work sits at the intersection of solid engineering and
+                                practical AI. I enjoy taking an ambiguous problem, breaking
+                                it down, designing the system and shipping something people
+                                can actually use.
+                            </p>
+                        </div>
+
+                        <div class="notebook-card">
+                            <span class="tape"></span>
+                            <p class="handwritten notebook-title">my loop</p>
+                            <div class="loop-list">
+                                <span>Build</span>
+                                <i>→</i>
+                                <span>Learn</span>
+                                <i>→</i>
+                                <span>Improve</span>
+                                <i>→</i>
+                                <span>Repeat</span>
+                            </div>
+                            <p class="notebook-small">Curiosity is part of the job.</p>
+                        </div>
+                    </div>
+
+                    <div class="fact-strip">
+                        <div>
+                            <strong>6+</strong>
+                            <span>years experience</span>
+                        </div>
+                        <div>
+                            <strong>Python</strong>
+                            <span>primary craft</span>
+                        </div>
+                        <div>
+                            <strong>AI + Data</strong>
+                            <span>current direction</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-intro reveal">
+                    <div>
+                        <p class="kicker">02 · toolbox</p>
+                        <h2>Things I <span class="marker-blue">work with</span></h2>
+                    </div>
+                    <p class="handwritten side-note">not a checklist — a working toolkit →</p>
+                </div>
+
+                <div class="skills-notebook reveal">
+                    <div class="skill-group skill-backend">
+                        <span class="skill-tag">01</span>
+                        <h3>Backend</h3>
+                        <p>Python · Django · Flask · FastAPI · REST APIs</p>
+                        <span class="handwritten skill-note">where most ideas become real</span>
+                    </div>
+
+                    <div class="skill-group skill-ai">
+                        <span class="skill-tag">02</span>
+                        <h3>AI / GenAI</h3>
+                        <p>LLMs · RAG · LangChain · LangGraph · Agentic AI · NLP · Prompt Engineering</p>
+                        <span class="handwritten skill-note">making software a little smarter</span>
+                    </div>
+
+                    <div class="skill-group skill-cloud">
+                        <span class="skill-tag">03</span>
+                        <h3>Cloud</h3>
+                        <p>AWS · Lambda · ECS · EKS · S3 · SQS · SNS</p>
+                    </div>
+
+                    <div class="skill-group skill-data">
+                        <span class="skill-tag">04</span>
+                        <h3>Engineering</h3>
+                        <p>Docker · CI/CD · Celery · RabbitMQ · AsyncIO · Testing</p>
+                    </div>
+
+                    <div class="skill-group skill-db">
+                        <span class="skill-tag">05</span>
+                        <h3>Databases</h3>
+                        <p>PostgreSQL · MySQL · MongoDB · Redis · Elasticsearch</p>
+                    </div>
+
+                    <div class="skill-group skill-front">
+                        <span class="skill-tag">06</span>
+                        <h3>Frontend</h3>
+                        <p>React · TypeScript · JavaScript</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="section section-paper" id="experience">
+            <div class="container">
+                <div class="section-intro reveal">
+                    <div>
+                        <p class="kicker">03 · career notes</p>
+                        <h2>Where I've <span class="underline-yellow">worked</span></h2>
+                    </div>
+                    <p class="handwritten side-note">a few chapters so far</p>
+                </div>
+
+                <div class="timeline">
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker">NOW</div>
+                        <div class="timeline-card">
+                            <div class="timeline-head">
+                                <div>
+                                    <p class="company">In Time Tech</p>
+                                    <h3>Sr. Software Engineer</h3>
+                                </div>
+                                <span class="date">Dec 2024 — Apr 2026</span>
+                            </div>
+
+                            <ul class="experience-list">
+                                <li>Built Django REST APIs to expose pipeline results to internal dashboards and client-facing applications.</li>
+                                <li>Developed GenAI-powered features including intelligent automation and LLM-based data processing workflows.</li>
+                                <li>Automated web scraping of printer manufacturer websites using Selenium for product data monitoring.</li>
+                                <li>Built backend and data-processing workflows with Django and AWS for reliable application integrations.</li>
+                                <li>Led Agile ceremonies including sprint planning, daily stand-ups, and retrospectives; managed team tasks and client communication.</li>
+                                <li>Wrote and maintained unit and integration tests to ensure code reliability and software quality.</li>
+                                <li>Managed CI/CD pipelines and Docker containerization for streamlined deployment and scalable infrastructure.</li>
+                                <li>Created and maintained technical documentation for APIs, codebases, and system architecture.</li>
+                                <li>Identified and resolved software bugs and performance bottlenecks across data and backend systems.</li>
+                            </ul>
+
+                            <div class="tech-list">
+                                <span>Django REST</span><span>AWS</span><span>GenAI</span>
+                                <span>RAG</span><span>LLM</span>
+                                <span>Selenium</span><span>Docker</span><span>CI/CD</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker">02</div>
+                        <div class="timeline-card">
+                            <div class="timeline-head">
+                                <div>
+                                    <p class="company">KiwiTech</p>
+                                    <h3>Software Engineer — Web</h3>
+                                </div>
+                                <span class="date">Jun 2024 — Nov 2024</span>
+                            </div>
+
+                            <ul class="experience-list">
+                                <li>Architected a full doctor-patient web portal using Django with appointment scheduling and patient records management.</li>
+                                <li>Integrated GenAI features for smart appointment recommendations and automated patient communication.</li>
+                                <li>Implemented secure communication channels between healthcare providers and patients.</li>
+                            </ul>
+
+                            <div class="tech-list">
+                                <span>Python</span><span>Django</span><span>GenAI</span>
+                                <span>Healthcare</span><span>REST APIs</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker">03</div>
+                        <div class="timeline-card">
+                            <div class="timeline-head">
+                                <div>
+                                    <p class="company">Marktine Technology Solutions Pvt Ltd</p>
+                                    <h3>Python Developer</h3>
+                                </div>
+                                <span class="date">Jan 2022 — May 2024</span>
+                            </div>
+
+                            <ul class="experience-list">
+                                <li>Built a full-featured job portal using Django and MongoDB with job matching and applicant tracking.</li>
+                                <li>Developed a WhatsApp chatbot and AI document summarization tool with ChatGPT/OpenAI integration.</li>
+                                <li>Built an English learning application with interactive assessment features.</li>
+                                <li>Developed AI-driven chatbots with CRM and ticketing integrations using Zoho, Freshdesk, and Facebook/Instagram APIs.</li>
+                                <li>Mentored junior developers and conducted internal technical training sessions in Python and Django.</li>
+                            </ul>
+
+                            <div class="tech-list">
+                                <span>Python</span><span>Django</span><span>MongoDB</span>
+                                <span>OpenAI</span><span>WhatsApp API</span><span>Zoho</span>
+                                <span>Freshdesk</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker">04</div>
+                        <div class="timeline-card">
+                            <div class="timeline-head">
+                                <div>
+                                    <p class="company">Extern Labs</p>
+                                    <h3>Solution Engineer</h3>
+                                </div>
+                                <span class="date">Jan 2020 — Dec 2021</span>
+                            </div>
+
+                            <ul class="experience-list">
+                                <li>Led a technical team of 15+ engineers, delivering 8+ cross-domain projects on schedule.</li>
+                                <li>Architected scalable Python backends, conducted code reviews, and supported technical hiring.</li>
+                                <li>Built educational web portals for schools and institutes using PHP Zend Framework.</li>
+                            </ul>
+
+                            <div class="tech-list">
+                                <span>Python</span><span>PHP</span><span>Zend Framework</span>
+                                <span>Team Leadership</span><span>Code Review</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-intro reveal">
+                    <div>
+                        <p class="kicker">04 · selected work</p>
+                        <h2>Things I've <span class="marker-pink">built</span></h2>
+                    </div>
+                    <p class="handwritten side-note">problem → solution → shipped</p>
+                </div>
+
+                <div class="projects-editorial">
+                    <article class="project-feature project-blue reveal">
+                        <div class="project-index handwritten">01</div>
+                        <p class="project-type">PRODUCT · BACKEND</p>
+                        <h3>Job Portal</h3>
+                        <p class="project-description">
+                            A Django + MongoDB job portal product designed around practical
+                            workflows for candidates and employers.
+                        </p>
+                        <div class="project-story">
+                            <span><b>Problem</b> fragmented job workflows</span>
+                            <span><b>Solution</b> centralized portal</span>
+                            <span><b>Stack</b> Django · MongoDB · Python</span>
+                        </div>
+                        <a class="project-link" href="#contact">Let's discuss it <span>↗</span></a>
+                    </article>
+
+                    <article class="project-feature project-yellow reveal">
+                        <div class="project-index handwritten">02</div>
+                        <p class="project-type">AI · AUTOMATION</p>
+                        <h3>AI Document Summarizer</h3>
+                        <p class="project-description">
+                            An AI-powered document workflow using LLM capabilities to turn
+                            long documents into useful summaries.
+                        </p>
+                        <div class="project-story">
+                            <span><b>Problem</b> information overload</span>
+                            <span><b>Solution</b> LLM summarization</span>
+                            <span><b>Stack</b> Python · OpenAI</span>
+                        </div>
+                        <a class="project-link" href="#ai">Explore AI work <span>↗</span></a>
+                    </article>
+
+                    <article class="project-feature project-pink reveal">
+                        <div class="project-index handwritten">03</div>
+                        <p class="project-type">INTEGRATION · BOT</p>
+                        <h3>WhatsApp Bot</h3>
+                        <p class="project-description">
+                            WhatsApp automation using the WhatsApp Cloud API for
+                            conversational and business workflows.
+                        </p>
+                        <div class="project-story">
+                            <span><b>Problem</b> manual communication</span>
+                            <span><b>Solution</b> automated conversations</span>
+                            <span><b>Stack</b> Python · WhatsApp Cloud API</span>
+                        </div>
+                        <a class="project-link" href="#contact">Build something similar <span>↗</span></a>
+                    </article>
+
+                    <article class="project-feature project-green reveal">
+                        <div class="project-index handwritten">04</div>
+                        <p class="project-type">MOBILE · PRODUCT</p>
+                        <h3>Sales Manager</h3>
+                        <p class="project-description">
+                            Android sales management application with inventory, sales,
+                            invoices, reporting and customer ledger workflows.
+                        </p>
+                        <div class="project-story">
+                            <span><b>Problem</b> fragmented sales tracking</span>
+                            <span><b>Solution</b> offline-first manager</span>
+                            <span><b>Focus</b> inventory · invoices · reports</span>
+                        </div>
+                        <a class="project-link" href="#contact">Ask me about it <span>↗</span></a>
+                    </article>
+
+                    <article class="project-feature project-paper project-multi-agent reveal">
+                        <div class="project-index handwritten">05</div>
+                        <p class="project-type">AI · AGENTIC SOFTWARE ENGINEERING</p>
+                        <h3>My Multi-Agent System</h3>
+                        <p class="project-description">
+                            A hands-on multi-agent software engineering system that takes a software
+                            idea through requirements, architecture, implementation, testing and review.
+                            Specialized agents collaborate through shared state and an orchestrated workflow.
+                        </p>
+
+                        <div class="agent-mini-flow" aria-label="Multi-agent software engineering workflow">
+                            <span>Manager</span><b>→</b><span>Analyst</span><b>→</b><span>Architect</span>
+                            <b>→</b><span>Developer</span><b>→</b><span>Tester</span><b>→</b><span>Reviewer</span>
+                        </div>
+
+                        <div class="project-story">
+                            <span><b>Problem</b> software development needs several reasoning stages</span>
+                            <span><b>Solution</b> specialized agents + shared state + iterative feedback</span>
+                            <span><b>Stack</b> Python · LangGraph · FastAPI · LLM APIs · Pydantic</span>
+                        </div>
+                        <a class="project-link" href="#ai">See how the agents work <span>↗</span></a>
+                    </article>
+
+
+                </div>
+            </div>
+        </section>
+
+        <!-- AI -->
+        <section class="section ai-section" id="ai">
+            <div class="container">
+                <div class="ai-header reveal">
+                    <div>
+                        <p class="kicker">05 · current obsession</p>
+                        <h2>Currently exploring <span class="marker-yellow">→ AI</span></h2>
+                    </div>
+                    <p class="handwritten">where engineering meets curiosity</p>
+                </div>
+
+                <div class="ai-grid">
+                    <div class="ai-copy reveal">
+                        <p class="large-copy">
+                            I'm exploring how <strong>LLMs, agents and tools</strong> can
+                            become useful software systems — not just impressive demos.
+                        </p>
+
+                        <div class="ai-topics">
+                            <span>Generative AI</span>
+                            <span>RAG</span>
+                            <span>LLM Applications</span>
+                            <span>LangChain</span>
+                            <span>LangGraph</span>
+                            <span>Agentic AI</span>
+                            <span>Multi-agent systems</span>
+                            <span>Vector databases</span>
+                            <span>AI agents + tools</span>
+                            <span>FastAPI AI services</span>
+                            <span>LLM observability</span>
+                        </div>
+                    </div>
+
+                    <div class="agent-paper reveal">
+                        <span class="paper-pin"></span>
+                        <p class="handwritten diagram-label">a simple mental model</p>
+
+                        <div class="agent-flow">
+                            <div class="flow-node">User</div>
+                            <span>→</span>
+                            <div class="flow-node">Agent</div>
+                            <span>→</span>
+                            <div class="flow-node">Reasoning</div>
+                            <span>→</span>
+                            <div class="flow-node">Tools</div>
+                            <span>→</span>
+                            <div class="flow-node">Data</div>
+                            <span>→</span>
+                            <div class="flow-node flow-response">Response</div>
+                        </div>
+
+                        <p class="handwritten diagram-note">the interesting part is what happens between the arrows.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHILOSOPHY -->
+        <section class="quote-section">
+            <div class="container reveal">
+                <span class="quote-mark">“</span>
+                <blockquote>
+                    Don't just write code.<br>
+                    <span class="marker-blue">Understand the problem</span>,
+                    build the solution,<br>
+                    and keep improving it.
+                </blockquote>
+                <p class="handwritten quote-signature">— how I like to work</p>
+            </div>
+        </section>
+
+        <!-- TEACHING -->
+        <section class="section section-paper" id="teaching">
+            <div class="container teaching-grid">
+                <div class="teaching-copy reveal">
+                    <p class="kicker">06 · sharing what I know</p>
+                    <h2>I also <span class="underline-pink">teach Python.</span></h2>
+                    <p class="large-copy">
+                        Python from Basic to Advanced — practical learning, assignments,
+                        projects and real-world development.
+                    </p>
+
+                    <a class="button button-dark" href="#contact">
+                        Join Python Classes <span>→</span>
+                    </a>
+                </div>
+
+                <div class="teaching-notes reveal">
+                    <div class="teaching-note note-tilt-left">
+                        <span class="note-check">✓</span>
+                        <strong>1 Free Demo Class</strong>
+                        <span>start before you commit</span>
+                    </div>
+                    <div class="teaching-note note-tilt-right">
+                        <span class="note-check">✓</span>
+                        <strong>Practical Learning</strong>
+                        <span>learn by building</span>
+                    </div>
+                    <div class="teaching-note note-tilt-left">
+                        <span class="note-check">✓</span>
+                        <strong>Practice Sheets</strong>
+                        <span>concepts → repetition</span>
+                    </div>
+                    <div class="teaching-note note-tilt-right">
+                        <span class="note-check">✓</span>
+                        <strong>Hands-on Projects</strong>
+                        <span>portfolio-ready work</span>
+                    </div>
+                    <div class="teaching-note note-tilt-left">
+                        <span class="note-check">✓</span>
+                        <strong>Interview Preparation</strong>
+                        <span>real-world questions</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- COMMUNITY GUESTBOOK -->
+        <section class="section guestbook-section" id="guestbook">
+            <div class="container guestbook-wrap reveal">
+                <div class="guestbook-intro">
+                    <p class="kicker">07 · leave a little note</p>
+                    <h2>Leave Gaurav a <span class="marker-pink">sticky note.</span></h2>
+                    <p class="large-copy">
+                        Have a thought, a hello, feedback, an opportunity or just want to
+                        leave a good word? Pin a note to the wall.
+                    </p>
+
+                    <div class="guestbook-actions">
+                        <button class="button button-dark" id="open-note-btn" type="button">
+                            ✎ Write a sticky note
+                        </button>
+                        <button class="button button-paper" id="view-notes-btn" type="button">
+                            View the note wall <span>↗</span>
+                        </button>
+                    </div>
+
+                    <p class="handwritten guestbook-hint">
+                        notes are shared with everyone who visits →
+                    </p>
+                </div>
+
+                <div class="note-wall-preview" aria-label="Sticky note preview">
+                    <div class="wall-tape"></div>
+                    <div class="preview-note preview-yellow">
+                        <span class="note-pin"></span>
+                        <span class="handwritten">"Keep building cool things!"</span>
+                        <small>— a visitor</small>
+                    </div>
+                    <div class="preview-note preview-blue">
+                        <span class="note-pin"></span>
+                        <span class="handwritten">"Loved the AI section →"</span>
+                        <small>— another visitor</small>
+                    </div>
+                    <div class="preview-note preview-pink">
+                        <span class="note-pin"></span>
+                        <span class="handwritten">"Hello from the internet 👋"</span>
+                        <small>— someone passing by</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Write note dialog -->
+            <dialog class="note-dialog" id="note-dialog" aria-labelledby="note-dialog-title">
+                <form class="note-form" id="note-form" method="dialog">
+                    <button class="dialog-close" id="close-note-btn" type="button" aria-label="Close">×</button>
+
+                    <p class="handwritten dialog-kicker">pin something nice</p>
+                    <h3 id="note-dialog-title">Write a sticky note</h3>
+
+                    <label for="visitor-name">Your name <span>(optional)</span></label>
+                    <input id="visitor-name" name="name" type="text" maxlength="40"
+                           placeholder="e.g. Priya" autocomplete="name">
+
+                    <label for="visitor-message">Your message</label>
+                    <textarea id="visitor-message" name="message" rows="5" maxlength="240"
+                              placeholder="Write something you'd like Gaurav (and other visitors) to see..." required></textarea>
+
+                    <div class="note-form-footer">
+                        <span id="note-counter">0 / 240</span>
+                        <button class="button button-dark" type="submit">Pin my note →</button>
+                    </div>
+
+                    <p class="form-status" id="note-form-status" aria-live="polite"></p>
+                </form>
+            </dialog>
+
+            <!-- Public note wall dialog -->
+            <dialog class="notes-dialog" id="notes-dialog" aria-labelledby="notes-dialog-title">
+                <div class="notes-wall-dialog">
+                    <button class="dialog-close" id="close-notes-btn" type="button" aria-label="Close">×</button>
+                    <p class="handwritten dialog-kicker">the visitor wall</p>
+                    <h3 id="notes-dialog-title">Notes from people who stopped by</h3>
+                    <p class="notes-dialog-subtitle">
+                        Shared notes appear here for everyone.
+                    </p>
+
+                    <div class="public-notes" id="public-notes" aria-live="polite">
+                        <p class="notes-loading">Loading notes…</p>
+                    </div>
+                </div>
+            </dialog>
+        </section>
+
+        <!-- RESUME -->
+        <section class="section resume-section" id="resume">
+            <div class="container resume-layout reveal">
+                <div>
+                    <p class="kicker">08 · take it with you</p>
+                    <h2>Want the <span class="marker-yellow">complete story?</span></h2>
+                    <p class="resume-intro">
+                        Different role, different emphasis. Pick the version that matches
+                        what you're hiring for.
+                    </p>
+                </div>
+
+                <div class="resume-list">
+                    <a class="resume-download" href="assets/resume-senior-software-engineer.pdf" download>
+                        <span class="resume-number">01</span>
+                        <span class="resume-main">
+                            <strong>Sr. Software Engineer Resume</strong>
+                            <small>Backend · Python · APIs · Cloud · Data</small>
+                        </span>
+                        <span class="resume-arrow">↓</span>
+                    </a>
+
+                    <a class="resume-download" href="assets/resume-ai-forward-deployed-engineer.pdf" download>
+                        <span class="resume-number">02</span>
+                        <span class="resume-main">
+                            <strong>AI Engineer / Forward Deployed Engineer Resume</strong>
+                            <small>GenAI · Agents · RAG · LLMs · AI Systems</small>
+                        </span>
+                        <span class="resume-arrow">↓</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section contact-section" id="contact">
+            <div class="container contact-wrap reveal">
+                <div class="contact-copy">
+                    <p class="kicker">09 · say hello</p>
+                    <h2>Let's <span class="marker-blue">build something.</span></h2>
+                    <p class="large-copy">
+                        Have an interesting project, opportunity or idea?
+                        <strong>Let's talk.</strong>
+                    </p>
+
+                    <div class="contact-identity">
+                        <strong>Gaurav Surolia</strong>
+                        <span>Sr. Software Engineer</span>
+                    </div>
+
+                    <div class="contact-links">
+                        <a href="mailto:grvsurolia@gmail.com">grvsurolia@gmail.com</a>
+                        <a href="tel:+917790819037">+91 7790819037</a>
+                        <a href="https://www.linkedin.com/in/gaurav-surolia/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                        <a href="https://github.com/Grvsurolia" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <span class="handwritten contact-arrow">this way →</span>
+                    <div class="contact-card-inner">
+                        <p class="handwritten">quickest route</p>
+                        <h3>WhatsApp</h3>
+                        <p>Let's have a conversation about your next idea.</p>
+                        <a class="whatsapp-button" href="https://wa.me/917790819037" target="_blank" rel="noopener noreferrer">
+                            Message me on WhatsApp <span>↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Gaurav Surolia © 2026</p>
+            <p class="handwritten">Built with curiosity &amp; lots of coffee ☕</p>
+            <a href="#top" class="back-top">Back to top ↑</a>
+        </div>
+    </footer>
 </body>
-
 </html>
